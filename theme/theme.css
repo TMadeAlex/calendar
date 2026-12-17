@@ -1,0 +1,73 @@
+/* TMade Alex's calendar wears its porch's colours. No colour value is written here:
+   the six --tone-* values come from theme/tones.css, which scripts/follow-porch.py takes from the porch's own
+   src/data/site.ts (https://raw.githubusercontent.com/TMadeAlex/tmadealex.github.io/main/src/data/site.ts). Below is the porch's own mixing (its src/app/globals.css),
+   once for light and once for dark, then the names the calendar's stylesheet uses. */
+:root {
+  color-scheme: light;
+  --ground: color-mix(in oklab, var(--tone-tint) 28%, white);
+  --surface: color-mix(in oklab, var(--tone-tint) 80%, white);
+  --ink: color-mix(in oklab, var(--tone-deep) 36%, black);
+  --ink-soft: color-mix(in oklab, var(--ink) 72%, var(--ground));
+  --accent: var(--tone-primary);
+  --accent-ink: var(--tone-mid);
+  --accent-shade: var(--tone-mid);
+  --rule: color-mix(in oklab, var(--tone-mid) 22%, var(--ground));
+  --night: color-mix(in oklab, var(--tone-deep) 50%, black);
+  --cal-radius: 4px;
+  --font-heading: Cairo, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ribbon-w: 2.25rem;
+  --ribbon-h: clamp(5rem, 14svh, 8rem);
+  --cal-h1-weight: 400;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: var(--night);
+  --surface: color-mix(in oklab, var(--tone-deep) 64%, black);
+  --ink: color-mix(in oklab, var(--tone-tint) 90%, white);
+  --ink-soft: color-mix(in oklab, var(--ink) 66%, var(--ground));
+  --accent: var(--tone-on-dark);
+  --accent-ink: var(--tone-on-dark-soft);
+  --accent-shade: var(--tone-primary);
+  --rule: color-mix(in oklab, var(--tone-on-dark) 24%, var(--ground));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --ground: var(--night);
+    --surface: color-mix(in oklab, var(--tone-deep) 64%, black);
+    --ink: color-mix(in oklab, var(--tone-tint) 90%, white);
+    --ink-soft: color-mix(in oklab, var(--ink) 66%, var(--ground));
+    --accent: var(--tone-on-dark);
+    --accent-ink: var(--tone-on-dark-soft);
+    --accent-shade: var(--tone-primary);
+    --rule: color-mix(in oklab, var(--tone-on-dark) 24%, var(--ground));
+  }
+}
+:root {
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --heading: var(--ink);
+  --muted: var(--ink-soft);
+  --surface-muted: color-mix(in oklab, var(--surface) 60%, var(--ground));
+  --border: var(--rule);
+  --accent-strong: var(--accent-ink);
+  --on-accent: var(--ground);
+}
+
+/* The porch's bookmark: a ribbon hanging from the top edge, still. */
+.cal-top { position: relative; }
+.cal-ribbon { position: absolute; top: 0; left: clamp(1rem, 4vw, 2.5rem); width: var(--ribbon-w); height: var(--ribbon-h);
+  background: linear-gradient(to right, var(--accent-shade) 0 22%, var(--accent) 22% 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.85rem), 0 100%); pointer-events: none; }
+.cal-top-in { max-width: 68rem; margin: 0 auto; padding: 0.9rem clamp(1rem, 4vw, 2.5rem) 0.9rem calc(clamp(1rem, 4vw, 2.5rem) + var(--ribbon-w) + 1.25rem);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1.4rem; min-height: 4.5rem; }
+.cal-brand { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-heading); font-size: 1.25rem; color: var(--ink); text-decoration: none; min-height: 2.75rem; }
+.cal-body a.cal-brand { color: var(--ink); }
+.cal-brand img { width: 30px; height: 30px; }
+.cal-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.1rem 1.25rem; margin: 0; padding: 0; }
+.cal-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink-soft); text-decoration: none; font-size: 0.9375rem; }
+.cal-nav a:hover { color: var(--ink); }
+.cal-nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+.cal .cal-intro { padding-top: calc(var(--ribbon-h) - 4.5rem + 1.25rem); }
+.cal h1, .cal h2, .cal h3 { font-weight: 400; }

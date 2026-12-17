@@ -1,0 +1,11 @@
+/* The porch's own tones, taken by scripts/follow-porch.py from
+   https://raw.githubusercontent.com/TMadeAlex/tmadealex.github.io/main/src/data/site.ts
+   Do not edit by hand: run the script again. */
+:root {
+  --tone-primary: #34d4d8;
+  --tone-deep: #0c1719;
+  --tone-mid: #249094;
+  --tone-tint: #e6fafa;
+  --tone-on-dark: #5fe0e3;
+  --tone-on-dark-soft: #9eeef0;
+}
