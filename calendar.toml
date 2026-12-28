@@ -9,6 +9,8 @@ id_domain = "tmadealex.github.io"
 storage_prefix = "tmadealex-calendar-"
 language = "en"
 theme_key = ""
+# Who keeps this calendar, in the foot: a friend set it up, not the home itself.
+kept_by = "A friend in TMade Alex's community keeps this calendar on GitHub"
 join_note = "Unofficial: a friend in TMade Alex's community set this calendar up, not TMade Alex. TMade Alex's own pages, such as <a href=\"https://www.youtube.com/@TMadeAlex\">YouTube @TMadeAlex</a>, are the real ones, and one word from TMade Alex hands it over or takes it down."
 
 [site]
