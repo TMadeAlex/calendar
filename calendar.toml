@@ -2,14 +2,14 @@
 [calendar]
 name = "TMade Alex Calendar"
 home = "TMade Alex"
-description = "TMade Alex on GitHub keeps this calendar: anything its own pages publish is listed here, in your own time zone, ready for Google Calendar or any other app."
+description = "A calendar for TMade Alex: anything TMade Alex's own pages publish is listed here, in your own time zone, ready for Google Calendar or any other app."
 base_url = "https://tmadealex.github.io/calendar/"
 default_timezone = "America/New_York"
 id_domain = "tmadealex.github.io"
 storage_prefix = "tmadealex-calendar-"
 language = "en"
 theme_key = ""
-join_note = ""
+join_note = "Unofficial: a friend in TMade Alex's community set this calendar up, not TMade Alex. TMade Alex's own pages, such as <a href=\"https://www.youtube.com/@TMadeAlex\">YouTube @TMadeAlex</a>, are the real ones, and one word from TMade Alex hands it over or takes it down."
 
 [site]
 # How this calendar wears its home: kit (the home's arrival kit, from its own address), copy (a small copy of
